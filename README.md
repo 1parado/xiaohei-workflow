@@ -122,7 +122,8 @@ http://localhost:5000
 
 #### **单张生成**
 
-![Web UI 输入界面](usage-02-webui-inputs.png)
+<img width="824" height="561" alt="image" src="https://github.com/user-attachments/assets/e53e2196-9294-4a32-9129-c5cbc8572bda" />
+
 
 1. **API 信息（可选）**：如果要覆盖 `config.json` 的设置，填写 API URL、API Key 和 Model
 2. **文件名**：生成的图片文件名（不需要 `.png` 后缀）
@@ -139,7 +140,8 @@ http://localhost:5000
 4. 设置并发数（同时生成的图片数量）
 5. 点击"批量生成"
 
-![后端流程](usage-03-backend-flow.png)
+<img width="1250" height="518" alt="image" src="https://github.com/user-attachments/assets/734141de-0226-4839-b085-827f41016c4a" />
+
 
 #### **后端工作流程**
 
@@ -241,7 +243,8 @@ print(result)
 
 ### IP 形象配置
 
-![预设 IP 配置](usage-04-preset-ip-config.png)
+<img width="1130" height="624" alt="image" src="https://github.com/user-attachments/assets/74ad9b11-88b7-486f-a73e-9d4cc9d046f9" />
+
 
 编辑 `presets/ip-workflow.json` 的 `ip_characters` 字段：
 
