@@ -1,0 +1,86 @@
+{
+  "default_ip": "xiaohei",
+  "default_structure_type": "concept-metaphor",
+  "backend_task": {
+    "mode": "ip_workflow",
+    "structure_type": "concept-metaphor",
+    "theme": "固定 IP 形象的结构化配图工作流",
+    "core_idea": "一个固定 IP 角色把后端预设里的主题、构图、元素和中文标注组装成一张干净的手绘正文配图。",
+    "composition": "画面中央是小黑在白纸工作台前操作一个小型提示词机器，机器左侧吸入隐藏的后端配置纸条，右侧吐出一张整洁的 16:9 配图草图。小黑必须是核心操作者。",
+    "elements": "后端配置纸条, 提示词机器, 16:9 草图纸, 少量箭头",
+    "labels": "后端预设, IP形象, 组装, 输出图"
+  },
+  "structure_types": [
+    {
+      "id": "concept-metaphor",
+      "label": "概念隐喻"
+    },
+    {
+      "id": "workflow",
+      "label": "流程工作流"
+    },
+    {
+      "id": "before-after",
+      "label": "前后对比"
+    },
+    {
+      "id": "system-slice",
+      "label": "系统局部"
+    },
+    {
+      "id": "role-state",
+      "label": "角色状态"
+    },
+    {
+      "id": "layered-method",
+      "label": "方法分层"
+    },
+    {
+      "id": "route-map",
+      "label": "地图路线"
+    },
+    {
+      "id": "mini-comic",
+      "label": "小漫画分镜"
+    }
+  ],
+  "ip_characters": {
+    "xiaohei": {
+      "name": "小黑",
+      "role": "默认视觉 IP，认真做荒诞事的系统操作员",
+      "prompt": "小黑, a small solid-black absurd creature with white dot eyes, tiny thin legs, blank serious expression, slightly uneven hand-drawn body shape. 小黑 must perform the core conceptual action, not decorate the scene. Make 小黑 serious, deadpan, and slightly bizarre, not cute.",
+      "avoid": [
+        "不要过度可爱的吉祥物",
+        "不要儿童卡通角色",
+        "不要复杂服装、表情包、闪亮眼睛",
+        "不要只是站在角落里看"
+      ]
+    }
+  },
+  "style": {
+    "visual_dna": [
+      "Pure white background.",
+      "Minimalist black hand-drawn line art.",
+      "Slightly wobbly pen lines.",
+      "Lots of empty white space.",
+      "Sparse red/orange/blue handwritten Chinese annotations.",
+      "Clean absurd product-sketch feeling."
+    ],
+    "color_rules": [
+      "Black for main line art and the IP character.",
+      "Orange for main flow, path, arrows, and movement.",
+      "Red only for key warnings, problems, or results.",
+      "Blue only for secondary notes, feedback, or system state."
+    ],
+    "constraints": [
+      "One image explains only one core structure.",
+      "Keep the main subject around 40%-60% of the canvas.",
+      "Preserve at least 35% blank white space.",
+      "Use at most 5-8 short handwritten Chinese labels.",
+      "Do not write a title in the top-left corner.",
+      "Do not write the structure type on the image.",
+      "Do not make it a formal diagram, course slide, dense explainer, commercial vector illustration, cute mascot poster, children's illustration, realistic UI, or complex architecture diagram.",
+      "No gradients, shadows, paper texture, noise texture, complex background, or polished flat illustration."
+    ]
+  }
+}

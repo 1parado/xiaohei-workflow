@@ -1,0 +1,21 @@
+{
+  "output_dir": "./output",
+  "tasks": [
+    {
+      "filename": "ip-workflow-1.png",
+      "mode": "ip_workflow",
+      "ip": "xiaohei",
+      "structure_type": "workflow",
+      "theme": "把零散想法整理成可执行流程",
+      "core_idea": "小黑把一堆散乱纸条塞进一个简单机器，机器吐出三张清楚的行动卡片。",
+      "composition": "左侧是散乱纸条，中间是手绘整理机器，小黑站在机器旁边认真摇动把手，右侧输出三张行动卡片。",
+      "elements": "散乱纸条, 整理机器, 三张行动卡片, 橙色路径箭头",
+      "labels": "想法, 筛掉, 排序, 下一步"
+    },
+    {
+      "filename": "raw-example.png",
+      "mode": "raw",
+      "prompt": "16:9 horizontal illustration. Pure white background. Minimalist black hand-drawn line art showing a small black creature organizing notes on a table."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "base_url": "https://api.example.com/v1",
+  "api_key": "sk-your-api-key-here",
+  "model": "gpt-image-2",
+  "timeout": 120,
+  "image_quality": "hd",
+  "default_size": "1792x1024",
+  "prompt_mode": "ip_workflow",
+  "default_ip": "xiaohei",
+  "ip_workflow_preset": "presets/ip-workflow.json"
+}

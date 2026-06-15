@@ -1,0 +1,4 @@
+interface:
+  display_name: "Image Generation Workflow"
+  short_description: "Fixed-IP image generation and Web UI workflow"
+  default_prompt: "Use $image-generation-workflow to generate a fixed-IP illustration with the default backend task."

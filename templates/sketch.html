@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小黑的工作台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        :root {
+            --paper: #fbfaf4;
+            --paper-warm: #fffdf7;
+            --ink: #202020;
+            --muted: #68645d;
+            --line: #2b2b2b;
+            --blue: #2f6f8f;
+            --blue-soft: #e4f0f4;
+            --orange: #d66f34;
+            --orange-soft: #f8e0cf;
+            --green: #4f8a5b;
+            --red: #b44a3c;
+            --shadow: rgba(32, 32, 32, 0.18);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 34px;
+            color: var(--ink);
+            font-family: "Kalam", "Microsoft YaHei", sans-serif;
+            background:
+                linear-gradient(90deg, rgba(32, 32, 32, 0.045) 1px, transparent 1px),
+                linear-gradient(rgba(32, 32, 32, 0.045) 1px, transparent 1px),
+                linear-gradient(135deg, #eef0e8 0%, #e6edf0 48%, #eee8dd 100%);
+            background-size: 32px 32px, 32px 32px, auto;
+        }
+
+        .workbench {
+            position: relative;
+            width: min(1120px, 100%);
+            padding: 32px;
+            background:
+                linear-gradient(90deg, rgba(214, 111, 52, 0.045) 1px, transparent 1px),
+                linear-gradient(rgba(47, 111, 143, 0.05) 1px, transparent 1px),
+                var(--paper);
+            background-size: 26px 26px;
+            border: 3px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 14px 16px 0 var(--shadow);
+            transform: rotate(-0.18deg);
+            overflow: hidden;
+        }
+
+        .workbench::before,
+        .workbench::after {
+            content: "";
+            position: absolute;
+            z-index: 0;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.58);
+            border: 2px solid rgba(43, 43, 43, 0.34);
+            box-shadow: 2px 3px 0 rgba(43, 43, 43, 0.08);
+        }
+
+        .workbench::before {
+            top: 18px;
+            left: 48px;
+            width: 128px;
+            transform: rotate(-4deg);
+        }
+
+        .workbench::after {
+            right: 52px;
+            bottom: 22px;
+            width: 104px;
+            transform: rotate(5deg);
+        }
+
+        .bench-header,
+        .bench-grid {
+            position: relative;
+            z-index: 1;
+        }
+
+        .bench-header {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 292px;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 28px;
+            padding-bottom: 22px;
+            border-bottom: 2px dashed rgba(43, 43, 43, 0.46);
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Ma Shan Zheng", cursive;
+            font-size: clamp(48px, 6vw, 78px);
+            font-weight: 400;
+            letter-spacing: 0;
+            line-height: 0.95;
+        }
+
+        h1::after {
+            content: "";
+            display: block;
+            width: 220px;
+            height: 6px;
+            margin-top: 16px;
+            background: var(--orange);
+            border-radius: 999px;
+            transform: rotate(-1.4deg);
+        }
+
+        .bench-scene {
+            position: relative;
+            min-height: 148px;
+            border: 2px solid rgba(43, 43, 43, 0.82);
+            border-radius: 8px;
+            background:
+                linear-gradient(90deg, transparent 0 33%, rgba(47, 111, 143, 0.09) 33% 34%, transparent 34% 67%, rgba(214, 111, 52, 0.1) 67% 68%, transparent 68%),
+                var(--paper-warm);
+            box-shadow: 6px 6px 0 rgba(43, 43, 43, 0.12);
+            transform: rotate(0.85deg);
+        }
+
+        .bench-scene::before,
+        .bench-scene::after {
+            content: "";
+            position: absolute;
+            height: 34px;
+            width: 74px;
+            border: 2px solid var(--line);
+            background: #fff;
+            transform: rotate(-7deg);
+        }
+
+        .bench-scene::before {
+            left: 24px;
+            top: 30px;
+        }
+
+        .bench-scene::after {
+            right: 28px;
+            top: 64px;
+            transform: rotate(6deg);
+        }
+
+        .xiaohei {
+            position: absolute;
+            width: 76px;
+            height: 86px;
+            background: var(--ink);
+            border-radius: 48% 53% 47% 51% / 46% 43% 57% 54%;
+            border: 2px solid var(--ink);
+            box-shadow: 5px 6px 0 rgba(43, 43, 43, 0.13);
+        }
+
+        .xiaohei::before {
+            content: "";
+            position: absolute;
+            top: 25px;
+            left: 21px;
+            width: 9px;
+            height: 9px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 25px 1px 0 #fff;
+        }
+
+        .xiaohei::after {
+            content: "";
+            position: absolute;
+            left: 20px;
+            bottom: -18px;
+            width: 3px;
+            height: 18px;
+            background: var(--ink);
+            box-shadow: 31px 0 0 var(--ink);
+            transform: rotate(-3deg);
+        }
+
+        .xiaohei.big {
+            right: 104px;
+            bottom: 18px;
+        }
+
+        .xiaohei.tiny {
+            position: relative;
+            width: 54px;
+            height: 64px;
+            margin: 6px auto 24px;
+            transform: rotate(-4deg);
+        }
+
+        .xiaohei.tiny::before {
+            top: 20px;
+            left: 15px;
+            width: 7px;
+            height: 7px;
+            box-shadow: 17px 1px 0 #fff;
+        }
+
+        .xiaohei.tiny::after {
+            left: 15px;
+            bottom: -14px;
+            height: 14px;
+            box-shadow: 22px 0 0 var(--ink);
+        }
+
+        .squiggle {
+            position: absolute;
+            left: 102px;
+            bottom: 32px;
+            width: 62px;
+            height: 24px;
+            border-bottom: 4px solid var(--orange);
+            border-radius: 50%;
+            transform: rotate(-8deg);
+        }
+
+        .bench-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 350px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .form-stack {
+            display: grid;
+            gap: 22px;
+        }
+
+        .section-panel {
+            padding: 22px;
+            background: rgba(255, 253, 247, 0.78);
+            border: 2px dashed rgba(43, 43, 43, 0.52);
+            border-radius: 8px;
+        }
+
+        .section-panel:nth-child(2) {
+            transform: rotate(0.2deg);
+        }
+
+        h2 {
+            margin: 0 0 18px;
+            font-size: 24px;
+            line-height: 1.15;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .api-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(170px, 0.46fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 0.64fr) minmax(0, 1fr);
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .batch-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 132px;
+            gap: 16px;
+            align-items: end;
+        }
+
+        .batch-textareas {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(240px, 0.82fr);
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        .action-row {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 19px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            min-height: 56px;
+            padding: 13px 15px;
+            color: var(--ink);
+            font: inherit;
+            font-size: 18px;
+            background: #fff;
+            border: 2px solid var(--line);
+            border-radius: 6px;
+            box-shadow: 4px 4px 0 rgba(31, 31, 31, 0.12);
+            outline: none;
+        }
+
+        textarea {
+            min-height: 138px;
+            resize: vertical;
+            line-height: 1.55;
+        }
+
+        #batch-prompts,
+        #batch-filenames {
+            min-height: 168px;
+        }
+
+        .custom-ip-fields {
+            display: none;
+            margin: -2px 0 22px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.62);
+            border: 2px dashed rgba(47, 47, 47, 0.55);
+            border-radius: 8px;
+        }
+
+        .custom-ip-fields.show {
+            display: block;
+        }
+
+        .custom-ip-fields .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .ip-search {
+            margin-bottom: 10px;
+        }
+
+        .ip-results {
+            min-height: 24px;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.45;
+        }
+
+        .ip-results strong {
+            color: var(--ink);
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 4px 4px 0 rgba(47, 111, 143, 0.24);
+        }
+
+        .secret-field {
+            position: relative;
+        }
+
+        .secret-field input {
+            padding-right: 62px;
+        }
+
+        .secret-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            width: 38px;
+            height: 34px;
+            padding: 0;
+            background: #fff;
+            border: 2px solid var(--line);
+            border-radius: 6px;
+            box-shadow: 2px 2px 0 rgba(31, 31, 31, 0.14);
+            cursor: pointer;
+            transform: translateY(-50%) rotate(-1deg);
+        }
+
+        .secret-toggle::before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 10px;
+            width: 18px;
+            height: 10px;
+            border: 2px solid var(--line);
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .secret-toggle::after {
+            content: "";
+            position: absolute;
+            left: 17px;
+            top: 15px;
+            width: 5px;
+            height: 5px;
+            background: var(--line);
+            border-radius: 50%;
+        }
+
+        .secret-toggle.revealed {
+            background: var(--blue-soft);
+        }
+
+        .secret-toggle.revealed::before {
+            border-color: var(--blue);
+        }
+
+        .secret-toggle.revealed::after {
+            background: var(--blue);
+        }
+
+        .btn {
+            width: 100%;
+            min-height: 60px;
+            margin-top: 2px;
+            color: #fff;
+            font: inherit;
+            font-size: 22px;
+            font-weight: 700;
+            background: var(--blue);
+            border: 2px solid var(--line);
+            border-radius: 6px;
+            cursor: pointer;
+            box-shadow: 6px 6px 0 rgba(31, 31, 31, 0.2);
+            transform: rotate(-0.25deg);
+            transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: #255f7d;
+            box-shadow: 4px 4px 0 rgba(31, 31, 31, 0.24);
+            transform: translate(2px, 2px) rotate(-0.25deg);
+        }
+
+        .btn:disabled {
+            opacity: 0.58;
+            cursor: wait;
+        }
+
+        .btn-secondary {
+            min-height: 48px;
+            margin-top: 0;
+            color: var(--ink);
+            font-size: 18px;
+            background: #fff;
+        }
+
+        .btn-batch {
+            background: var(--orange);
+        }
+
+        .btn-batch:hover:not(:disabled) {
+            background: #bd5d28;
+        }
+
+        .side-rail {
+            display: grid;
+            gap: 22px;
+        }
+
+        .mascot-note,
+        .output-panel {
+            position: relative;
+            padding: 22px;
+            background: var(--paper-warm);
+            border: 2px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 7px 8px 0 rgba(31, 31, 31, 0.13);
+        }
+
+        .mascot-note {
+            min-height: 202px;
+            transform: rotate(1deg);
+        }
+
+        .mascot-note::before {
+            content: "";
+            position: absolute;
+            left: 20px;
+            top: -13px;
+            width: 88px;
+            height: 22px;
+            background: rgba(255, 255, 255, 0.62);
+            border: 2px solid rgba(43, 43, 43, 0.3);
+            transform: rotate(-7deg);
+        }
+
+        .mascot-lines {
+            display: grid;
+            gap: 11px;
+            margin-top: 18px;
+        }
+
+        .mascot-lines i {
+            display: block;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(47, 111, 143, 0.22);
+            transform: rotate(-1deg);
+        }
+
+        .mascot-lines i:nth-child(2) {
+            width: 78%;
+            background: rgba(214, 111, 52, 0.24);
+            transform: rotate(1deg);
+        }
+
+        .mascot-lines i:nth-child(3) {
+            width: 58%;
+            background: rgba(180, 74, 60, 0.18);
+        }
+
+        .output-panel {
+            transform: rotate(-0.45deg);
+        }
+
+        .output-panel h2 {
+            margin-bottom: 16px;
+        }
+
+        .walk-progress {
+            --walk-progress: 0%;
+            display: none;
+            margin-bottom: 16px;
+            padding: 14px 12px 12px;
+            background: rgba(255, 255, 255, 0.62);
+            border: 2px dashed rgba(43, 43, 43, 0.55);
+            border-radius: 8px;
+        }
+
+        .walk-progress.show {
+            display: block;
+        }
+
+        .walk-status {
+            margin-bottom: 10px;
+            color: var(--muted);
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.25;
+        }
+
+        .walk-track {
+            position: relative;
+            height: 72px;
+            overflow: hidden;
+        }
+
+        .walk-track::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 15px;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                rgba(43, 43, 43, 0.28) 0 12px,
+                transparent 12px 18px
+            );
+            border-radius: 999px;
+        }
+
+        .walk-fill {
+            position: absolute;
+            left: 0;
+            bottom: 14px;
+            width: var(--walk-progress);
+            height: 6px;
+            background: var(--orange);
+            border-radius: 999px;
+            transition: width 360ms ease;
+        }
+
+        .walk-runner {
+            position: absolute;
+            left: var(--walk-progress);
+            bottom: 20px;
+            width: 44px;
+            height: 52px;
+            transform: translateX(-50%);
+            transition: left 360ms ease;
+        }
+
+        .walk-xiaohei {
+            position: absolute;
+            left: 6px;
+            top: 0;
+            width: 34px;
+            height: 40px;
+            background: var(--ink);
+            border-radius: 48% 53% 47% 51% / 46% 43% 57% 54%;
+            box-shadow: 3px 4px 0 rgba(43, 43, 43, 0.12);
+        }
+
+        .walk-xiaohei::before {
+            content: "";
+            position: absolute;
+            top: 13px;
+            left: 10px;
+            width: 5px;
+            height: 5px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 11px 0 0 #fff;
+        }
+
+        .walk-xiaohei::after {
+            content: "";
+            position: absolute;
+            left: 10px;
+            bottom: -10px;
+            width: 3px;
+            height: 11px;
+            background: var(--ink);
+            box-shadow: 12px 0 0 var(--ink);
+            transform-origin: top center;
+        }
+
+        .walk-progress.walking .walk-xiaohei {
+            animation: walk-bob 360ms ease-in-out infinite alternate;
+        }
+
+        .walk-progress.walking .walk-xiaohei::after {
+            animation: walk-legs 360ms ease-in-out infinite alternate;
+        }
+
+        .walk-progress.done .walk-fill {
+            background: var(--green);
+        }
+
+        .walk-progress.error .walk-fill {
+            background: var(--red);
+        }
+
+        @keyframes walk-bob {
+            from {
+                transform: translateY(0) rotate(-3deg);
+            }
+            to {
+                transform: translateY(-5px) rotate(3deg);
+            }
+        }
+
+        @keyframes walk-legs {
+            from {
+                transform: skewX(-14deg);
+                box-shadow: 13px 0 0 var(--ink);
+            }
+            to {
+                transform: skewX(14deg);
+                box-shadow: 10px 0 0 var(--ink);
+            }
+        }
+
+        .result {
+            display: none;
+            min-height: 104px;
+            max-height: 760px;
+            overflow-y: auto;
+            padding: 18px;
+            border: 2px dashed var(--line);
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.66);
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result.success {
+            border-color: var(--green);
+        }
+
+        .result.error {
+            border-color: var(--red);
+            color: var(--red);
+        }
+
+        .result img {
+            width: 100%;
+            margin-top: 14px;
+            border: 2px solid var(--line);
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .generated-image {
+            cursor: zoom-in;
+            transition: transform 120ms ease, box-shadow 120ms ease;
+        }
+
+        .generated-image:hover {
+            box-shadow: 4px 4px 0 rgba(31, 31, 31, 0.18);
+            transform: rotate(-0.25deg) scale(1.01);
+        }
+
+        .image-viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 20;
+            display: none;
+            place-items: center;
+            padding: 28px;
+            background: rgba(32, 32, 32, 0.58);
+        }
+
+        .image-viewer.show {
+            display: grid;
+        }
+
+        .viewer-card {
+            width: min(1080px, 100%);
+            max-height: min(92vh, 920px);
+            display: grid;
+            grid-template-rows: auto minmax(0, 1fr);
+            gap: 14px;
+            padding: 18px;
+            background:
+                linear-gradient(90deg, rgba(214, 111, 52, 0.045) 1px, transparent 1px),
+                linear-gradient(rgba(47, 111, 143, 0.05) 1px, transparent 1px),
+                var(--paper-warm);
+            background-size: 24px 24px;
+            border: 3px solid var(--line);
+            border-radius: 8px;
+            box-shadow: 12px 14px 0 rgba(0, 0, 0, 0.22);
+            transform: rotate(-0.16deg);
+        }
+
+        .viewer-toolbar {
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .viewer-status {
+            min-height: 24px;
+            color: var(--muted);
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .viewer-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .viewer-btn {
+            min-height: 42px;
+            padding: 8px 14px;
+            color: var(--ink);
+            font: inherit;
+            font-size: 17px;
+            font-weight: 700;
+            background: #fff;
+            border: 2px solid var(--line);
+            border-radius: 6px;
+            box-shadow: 3px 3px 0 rgba(31, 31, 31, 0.16);
+            cursor: pointer;
+        }
+
+        .viewer-btn.primary {
+            color: #fff;
+            background: var(--blue);
+        }
+
+        .viewer-frame {
+            min-height: 0;
+            overflow: auto;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.62);
+            border: 2px dashed rgba(43, 43, 43, 0.5);
+            border-radius: 8px;
+        }
+
+        .viewer-frame img {
+            display: block;
+            max-width: 100%;
+            max-height: calc(92vh - 126px);
+            margin: 0 auto;
+            border: 2px solid var(--line);
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .batch-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .batch-summary {
+            margin-bottom: 14px;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .batch-card {
+            padding: 14px;
+            background: rgba(255, 253, 247, 0.9);
+            border: 2px solid rgba(43, 43, 43, 0.76);
+            border-radius: 6px;
+            box-shadow: 3px 3px 0 rgba(31, 31, 31, 0.1);
+        }
+
+        .batch-card.running {
+            border-color: var(--blue);
+        }
+
+        .batch-card.success {
+            border-color: var(--green);
+        }
+
+        .batch-card.error {
+            border-color: var(--red);
+        }
+
+        .batch-card-head {
+            display: flex;
+            gap: 10px;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .batch-card-title {
+            font-weight: 700;
+        }
+
+        .batch-card-status {
+            color: var(--muted);
+            font-size: 15px;
+            white-space: nowrap;
+        }
+
+        .batch-card-prompt {
+            margin-bottom: 8px;
+            color: var(--muted);
+            font-size: 15px;
+            line-height: 1.45;
+            word-break: break-word;
+        }
+
+        .batch-card a {
+            color: var(--blue);
+            font-weight: 700;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                padding: 22px;
+            }
+
+            .workbench {
+                padding: 26px;
+                transform: none;
+            }
+
+            .bench-header,
+            .bench-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bench-scene {
+                min-height: 132px;
+            }
+
+            .side-rail {
+                grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 14px;
+            }
+
+            .workbench {
+                padding: 22px 18px;
+                box-shadow: 7px 8px 0 rgba(31, 31, 31, 0.14);
+            }
+
+            .bench-header,
+            .bench-grid,
+            .api-grid,
+            .input-grid,
+            .batch-grid,
+            .batch-textareas,
+            .action-row,
+            .side-rail {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: clamp(44px, 15vw, 62px);
+            }
+
+            .bench-scene {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="workbench">
+        <header class="bench-header">
+            <h1>小黑的工作台</h1>
+            <div class="bench-scene" aria-hidden="true">
+                <div class="xiaohei big"></div>
+                <div class="squiggle"></div>
+            </div>
+        </header>
+
+        <div class="bench-grid">
+            <div class="form-stack">
+                <section class="section-panel" aria-label="API 接口">
+                    <h2>API 接口</h2>
+                    <div class="api-grid">
+                        <div class="form-group">
+                            <label for="api-base-url">URL</label>
+                            <div class="secret-field">
+                                <input type="password" id="api-base-url" placeholder="https://api.example.com/v1" inputmode="url" autocomplete="off">
+                                <button class="secret-toggle" type="button" data-secret-label="URL" aria-label="显示 URL" title="显示 URL" onclick="toggleSecretInput('api-base-url', this)"></button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="api-model">Model</label>
+                            <input type="text" id="api-model" placeholder="gpt-image-2" autocomplete="off">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="api-key">API Key</label>
+                        <div class="secret-field">
+                            <input type="password" id="api-key" placeholder="留空使用 config.json" autocomplete="off">
+                            <button class="secret-toggle" type="button" data-secret-label="API Key" aria-label="显示 API Key" title="显示 API Key" onclick="toggleSecretInput('api-key', this)"></button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section-panel" aria-label="生成设置">
+                    <h2>生成设置</h2>
+
+                    <div class="input-grid">
+                        <div class="form-group">
+                            <label for="filename">图片名称 / 前缀</label>
+                            <input type="text" id="filename" value="sketch-output.png" placeholder="sketch-output.png">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ip">IP 形象</label>
+                            <input class="ip-search" type="text" id="ip-search" placeholder="搜索 IP 名称、形象或避免事项">
+                            <select id="ip"></select>
+                            <div class="ip-results" id="ip-results" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <div class="custom-ip-fields" id="custom-ip-fields">
+                        <div class="form-group">
+                            <label for="custom-ip-name">自定义 IP 名称</label>
+                            <input type="text" id="custom-ip-name" placeholder="例如：小蓝">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custom-ip-prompt">IP 形象描述</label>
+                            <textarea id="custom-ip-prompt" placeholder="例如：小蓝，一个蓝色手绘小角色，白色圆点眼睛，细腿，表情严肃，必须参与画面里的核心动作"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="custom-ip-avoid">避免事项</label>
+                            <textarea id="custom-ip-avoid" placeholder="例如：不要儿童卡通感；不要复杂服装；不要过度可爱"></textarea>
+                        </div>
+
+                        <button class="btn btn-secondary" id="save-ip-btn" onclick="saveCustomIp()">保存 IP 形象</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prompt">提示词</label>
+                        <textarea id="prompt" placeholder="例如：小黑正在讲解牛顿第一定律"></textarea>
+                    </div>
+
+                    <div class="batch-grid">
+                        <div class="batch-textareas">
+                            <div class="form-group">
+                                <label for="batch-prompts">批量提示词</label>
+                                <textarea id="batch-prompts" placeholder="一行一个提示词&#10;小黑正在讲解牛顿第一定律&#10;小黑正在讲解能量守恒&#10;小黑正在讲解电路短路"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="batch-filenames">批量图片名称</label>
+                                <textarea id="batch-filenames" placeholder="可空，一行一个名称&#10;牛顿第一定律.png&#10;能量守恒.png&#10;电路短路.png"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="batch-concurrency">并发数</label>
+                            <select id="batch-concurrency">
+                                <option value="1">1</option>
+                                <option value="2" selected>2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="action-row">
+                        <button class="btn" id="generate-btn" onclick="generateImage()">生成单张</button>
+                        <button class="btn btn-batch" id="batch-generate-btn" onclick="generateBatchImages()">批量生成</button>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="side-rail">
+                <div class="mascot-note" aria-hidden="true">
+                    <div class="xiaohei tiny"></div>
+                    <div class="mascot-lines">
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                    </div>
+                </div>
+
+                <section class="output-panel" aria-label="输出">
+                    <h2>输出</h2>
+                    <div class="walk-progress" id="walk-progress" style="--walk-progress: 0%;" aria-live="polite">
+                        <div class="walk-status" id="walk-status">待命</div>
+                        <div class="walk-track" aria-hidden="true">
+                            <div class="walk-fill"></div>
+                            <div class="walk-runner">
+                                <div class="walk-xiaohei"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="result" id="result"></div>
+                </section>
+            </aside>
+        </div>
+    </main>
+
+    <div class="image-viewer" id="image-viewer" role="dialog" aria-modal="true" aria-label="图片预览" onclick="closeImageViewer(event)">
+        <div class="viewer-card" onclick="event.stopPropagation()">
+            <div class="viewer-toolbar">
+                <div class="viewer-status" id="viewer-status"></div>
+                <div class="viewer-actions">
+                    <button class="viewer-btn primary" type="button" onclick="copyViewerImage()">复制图片</button>
+                    <button class="viewer-btn" type="button" onclick="closeImageViewer()">关闭</button>
+                </div>
+            </div>
+            <div class="viewer-frame">
+                <img id="viewer-image" src="" alt="放大的图片">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CUSTOM_IP_VALUE = 'custom';
+        const IP_SEARCH_ALIASES = {
+            xiaohei: ['小黑', '黑', '小黑IP', '默认IP', 'xiao hei']
+        };
+        let workflowPresets = {
+            default_ip: 'xiaohei',
+            ip_characters: {}
+        };
+        let selectedIp = 'xiaohei';
+        let walkTimer = null;
+        let walkProgress = 0;
+        let currentViewerSrc = '';
+
+        async function loadInitialData() {
+            try {
+                const [configResponse, presetResponse] = await Promise.all([
+                    fetch('/api/config'),
+                    fetch('/api/presets')
+                ]);
+                const config = await configResponse.json();
+                const presets = await presetResponse.json();
+
+                if (presets.success === false) {
+                    throw new Error(presets.error || '预设加载失败');
+                }
+
+                workflowPresets = presets;
+                selectedIp = presets.default_ip || 'xiaohei';
+                applyApiDefaults(config);
+
+                document.getElementById('ip-search').oninput = renderIpOptions;
+                document.getElementById('ip').onchange = () => {
+                    selectedIp = document.getElementById('ip').value;
+                    updateCustomIpFields();
+                };
+                renderIpOptions();
+            } catch (error) {
+                showResult('error', `预设加载失败：${escapeHtml(error.message)}`);
+            }
+        }
+
+        function applyApiDefaults(config) {
+            const baseUrl = document.getElementById('api-base-url');
+            const model = document.getElementById('api-model');
+            const apiKey = document.getElementById('api-key');
+
+            if (config.base_url && config.base_url !== 'N/A') {
+                baseUrl.value = config.base_url;
+            }
+            if (config.model && config.model !== 'N/A') {
+                model.value = config.model;
+            }
+            apiKey.placeholder = config.has_api_key
+                ? '留空使用 config.json 中的 API Key'
+                : '请输入 API Key';
+        }
+
+        function renderIpOptions() {
+            const ipSelect = document.getElementById('ip');
+            const rawSearch = document.getElementById('ip-search').value.trim();
+            const search = normalizeSearchText(rawSearch);
+            const entries = Object.entries(workflowPresets.ip_characters || {})
+                .filter(([key, value]) => matchesIpSearch(key, value, search));
+
+            ipSelect.innerHTML = '';
+            entries.forEach(([key, value]) => {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = `${value.name || key}${value.custom ? '（已保存）' : ''}`;
+                ipSelect.appendChild(option);
+            });
+
+            const customOption = document.createElement('option');
+            customOption.value = CUSTOM_IP_VALUE;
+            customOption.textContent = '新建自定义 IP';
+            ipSelect.appendChild(customOption);
+
+            const optionValues = Array.from(ipSelect.options).map(option => option.value);
+            if (search && entries.length) {
+                ipSelect.value = entries[0][0];
+                selectedIp = ipSelect.value;
+            } else if (optionValues.includes(selectedIp)) {
+                ipSelect.value = selectedIp;
+            } else {
+                ipSelect.value = entries[0]?.[0] || CUSTOM_IP_VALUE;
+                selectedIp = ipSelect.value;
+            }
+            updateCustomIpFields();
+            renderIpSearchSummary(entries, rawSearch);
+        }
+
+        function matchesIpSearch(key, value, search) {
+            if (!search) {
+                return true;
+            }
+            const aliases = IP_SEARCH_ALIASES[key] || [];
+            const text = normalizeSearchText([
+                key,
+                value.name,
+                value.role,
+                value.prompt,
+                ...(Array.isArray(value.search_terms) ? value.search_terms : []),
+                ...aliases,
+                ...(Array.isArray(value.avoid) ? value.avoid : [])
+            ].join(' '));
+            return text.includes(search);
+        }
+
+        function normalizeSearchText(value) {
+            return String(value || '')
+                .toLowerCase()
+                .replace(/[\s\u200b-\u200d\ufeff]+/g, '');
+        }
+
+        function renderIpSearchSummary(entries, rawSearch) {
+            const summary = document.getElementById('ip-results');
+            if (!summary) {
+                return;
+            }
+
+            if (!rawSearch) {
+                summary.textContent = '';
+                return;
+            }
+
+            if (!entries.length) {
+                summary.textContent = `没有匹配的 IP：${rawSearch}`;
+                return;
+            }
+
+            const names = entries
+                .map(([key, value]) => value.name || key)
+                .slice(0, 4)
+                .join('、');
+            summary.innerHTML = `找到 <strong>${entries.length}</strong> 个：${escapeHtml(names)}`;
+        }
+
+        function selectedIpProfile() {
+            const key = document.getElementById('ip').value;
+            return (workflowPresets.ip_characters || {})[key];
+        }
+
+        function updateCustomIpFields() {
+            const customFields = document.getElementById('custom-ip-fields');
+            const key = document.getElementById('ip').value;
+            const profile = selectedIpProfile();
+            const isCustom = key === CUSTOM_IP_VALUE || Boolean(profile && profile.custom);
+            customFields.classList.toggle('show', isCustom);
+
+            if (!isCustom || customFields.dataset.loadedKey === key) {
+                return;
+            }
+
+            document.getElementById('custom-ip-name').value = profile?.name || '';
+            document.getElementById('custom-ip-prompt').value = profile?.prompt || '';
+            document.getElementById('custom-ip-avoid').value = Array.isArray(profile?.avoid)
+                ? profile.avoid.join('\n')
+                : '';
+            customFields.dataset.loadedKey = key;
+        }
+
+        async function saveCustomIp() {
+            const ipSelect = document.getElementById('ip');
+            const profile = selectedIpProfile();
+            const name = document.getElementById('custom-ip-name').value.trim();
+            const prompt = document.getElementById('custom-ip-prompt').value.trim();
+            const avoid = document.getElementById('custom-ip-avoid').value.trim();
+
+            if (!name || !prompt) {
+                showResult('error', '请填写自定义 IP 名称和形象描述');
+                return;
+            }
+
+            const payload = {
+                key: profile?.custom ? ipSelect.value : CUSTOM_IP_VALUE,
+                name,
+                prompt,
+                avoid
+            };
+
+            const btn = document.getElementById('save-ip-btn');
+            btn.disabled = true;
+            btn.textContent = '保存中...';
+
+            try {
+                const response = await fetch('/api/ips', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+
+                if (!data.success) {
+                    showResult('error', `保存失败：${escapeHtml(data.error)}`);
+                    return;
+                }
+
+                workflowPresets.ip_characters[data.key] = data.ip_character;
+                selectedIp = data.key;
+                document.getElementById('ip-search').value = '';
+                document.getElementById('custom-ip-fields').dataset.loadedKey = '';
+                renderIpOptions();
+                showResult('success', `已保存 IP 形象：${escapeHtml(data.ip_character.name)}`);
+            } catch (error) {
+                showResult('error', `保存失败：${escapeHtml(error.message)}`);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '保存 IP 形象';
+            }
+        }
+
+        function readApiConfig() {
+            const apiConfig = {
+                base_url: document.getElementById('api-base-url').value.trim(),
+                api_key: document.getElementById('api-key').value.trim(),
+                model: document.getElementById('api-model').value.trim()
+            };
+
+            return Object.fromEntries(
+                Object.entries(apiConfig).filter(([, value]) => value)
+            );
+        }
+
+        function toggleSecretInput(inputId, button) {
+            const input = document.getElementById(inputId);
+            if (!input) {
+                return;
+            }
+
+            const label = button?.dataset.secretLabel || '内容';
+            const reveal = input.type === 'password';
+            input.type = reveal ? 'text' : 'password';
+
+            if (button) {
+                button.classList.toggle('revealed', reveal);
+                button.setAttribute('aria-label', `${reveal ? '隐藏' : '显示'} ${label}`);
+                button.title = `${reveal ? '隐藏' : '显示'} ${label}`;
+            }
+        }
+
+        function createGenerationTask(filename, prompt) {
+            const task = {
+                filename,
+                mode: 'ip_workflow',
+                ip: document.getElementById('ip').value,
+                prompt,
+                ...readApiConfig()
+            };
+            const profile = selectedIpProfile();
+
+            if (task.ip === CUSTOM_IP_VALUE || (profile && profile.custom)) {
+                const customPrompt = document.getElementById('custom-ip-prompt').value.trim();
+                if (!customPrompt) {
+                    throw new Error('请填写自定义 IP 形象描述');
+                }
+
+                task.custom_ip_name = document.getElementById('custom-ip-name').value.trim() || '自定义IP';
+                task.custom_ip_prompt = customPrompt;
+                task.custom_ip_avoid = document.getElementById('custom-ip-avoid').value.trim();
+            }
+
+            return task;
+        }
+
+        function normalizePngFilename(value, fallback = 'sketch-output.png') {
+            const filename = sanitizeFilenameInput(value || fallback) || sanitizeFilenameInput(fallback);
+            return filename.toLowerCase().endsWith('.png') ? filename : `${filename}.png`;
+        }
+
+        function splitFilename(value) {
+            const filename = normalizePngFilename(value);
+            return {
+                stem: filename.replace(/\.png$/i, '') || 'image',
+                ext: '.png'
+            };
+        }
+
+        function batchFilename(index, requestedName = '') {
+            if (requestedName) {
+                return normalizePngFilename(requestedName, autoBatchFilename(index));
+            }
+            return autoBatchFilename(index);
+        }
+
+        function autoBatchFilename(index) {
+            const { stem, ext } = splitFilename(document.getElementById('filename').value);
+            return `${stem}-${String(index + 1).padStart(2, '0')}${ext}`;
+        }
+
+        function sanitizeFilenameInput(value) {
+            return String(value || '')
+                .trim()
+                .replace(/[<>:"/\\|?*\u0000-\u001f]+/g, '-')
+                .replace(/^\.+/, '')
+                .trim();
+        }
+
+        function uniqueFilename(filename, used) {
+            let normalized = normalizePngFilename(filename);
+            const { stem, ext } = splitFilename(normalized);
+            let candidate = normalized;
+            let suffix = 2;
+
+            while (used.has(candidate.toLowerCase())) {
+                candidate = `${stem}-${String(suffix).padStart(2, '0')}${ext}`;
+                suffix += 1;
+            }
+
+            used.add(candidate.toLowerCase());
+            return candidate;
+        }
+
+        async function postGenerationTask(task) {
+            const response = await fetch('/api/generate', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(task)
+            });
+            return response.json();
+        }
+
+        function generatedImageHtml(url) {
+            const safeUrl = escapeHtml(url);
+            return `<img class="generated-image" src="${safeUrl}?t=${Date.now()}" data-viewer-image="${safeUrl}" onclick="openImageViewer(this.dataset.viewerImage)" alt="生成的图片">`;
+        }
+
+        async function generateImage() {
+            const btn = document.getElementById('generate-btn');
+            let task;
+            try {
+                task = createGenerationTask(
+                    normalizePngFilename(document.getElementById('filename').value),
+                    document.getElementById('prompt').value.trim()
+                );
+            } catch (error) {
+                showResult('error', escapeHtml(error.message));
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = '生成中...';
+            startWalkingProgress('生成中', true);
+            showResult('', '正在生成图片，请稍候...');
+
+            try {
+                const data = await postGenerationTask(task);
+
+                if (data.success) {
+                    stopWalkingProgress('完成', 100, 'done');
+                    showResult('success', `
+                        <strong>生成成功</strong>
+                        <div>${escapeHtml(data.filename)}</div>
+                        ${generatedImageHtml(data.url)}
+                    `);
+                } else {
+                    stopWalkingProgress('停止', walkProgress, 'error');
+                    showResult('error', `生成失败：${escapeHtml(data.error)}`);
+                }
+            } catch (error) {
+                stopWalkingProgress('停止', walkProgress, 'error');
+                showResult('error', `请求失败：${escapeHtml(error.message)}`);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '生成单张';
+            }
+        }
+
+        function readBatchItems() {
+            const promptLines = document.getElementById('batch-prompts').value.split(/\r?\n/);
+            const nameLines = document.getElementById('batch-filenames').value
+                .split(/\r?\n/)
+                .map(line => line.trim());
+            const used = new Set();
+            const items = [];
+
+            promptLines.forEach((line, sourceIndex) => {
+                const prompt = line.trim();
+                if (!prompt) {
+                    return;
+                }
+
+                const requestedName = nameLines[sourceIndex] || '';
+                const filename = uniqueFilename(batchFilename(items.length, requestedName), used);
+                items.push({ prompt, filename });
+            });
+
+            return items;
+        }
+
+        function renderBatchShell(items) {
+            const cards = items.map((item, index) => `
+                <article class="batch-card" id="batch-card-${index}">
+                    <div class="batch-card-head">
+                        <span class="batch-card-title">${escapeHtml(item.filename)}</span>
+                        <span class="batch-card-status" id="batch-status-${index}">等待中</span>
+                    </div>
+                    <div class="batch-card-prompt">${escapeHtml(item.prompt)}</div>
+                    <div id="batch-body-${index}"></div>
+                </article>
+            `).join('');
+
+            showResult('', `
+                <div class="batch-summary" id="batch-summary">0 / ${items.length}</div>
+                <div class="batch-list">${cards}</div>
+            `);
+        }
+
+        function setBatchCard(index, state, status, content = '') {
+            const card = document.getElementById(`batch-card-${index}`);
+            const statusNode = document.getElementById(`batch-status-${index}`);
+            const body = document.getElementById(`batch-body-${index}`);
+            if (!card || !statusNode || !body) {
+                return;
+            }
+
+            card.className = `batch-card ${state}`;
+            statusNode.textContent = status;
+            body.innerHTML = content;
+        }
+
+        function updateBatchSummary(done, total, success, failed) {
+            const summary = document.getElementById('batch-summary');
+            if (summary) {
+                summary.textContent = `${done} / ${total}，成功 ${success}，失败 ${failed}`;
+            }
+        }
+
+        async function runBatchTask(index, item) {
+            const filename = item.filename;
+            setBatchCard(index, 'running', '生成中');
+
+            try {
+                const task = createGenerationTask(filename, item.prompt);
+                const data = await postGenerationTask(task);
+
+                if (!data.success) {
+                    throw new Error(data.error || '生成失败');
+                }
+
+                setBatchCard(index, 'success', '完成', `
+                    <a href="${escapeHtml(data.url)}" target="_blank" rel="noreferrer">${escapeHtml(data.filename)}</a>
+                    ${generatedImageHtml(data.url)}
+                `);
+                return { status: 'success' };
+            } catch (error) {
+                setBatchCard(index, 'error', '失败', escapeHtml(error.message));
+                return { status: 'failed' };
+            }
+        }
+
+        async function generateBatchImages() {
+            const items = readBatchItems();
+            if (!items.length) {
+                showResult('error', '请填写批量提示词');
+                return;
+            }
+
+            const concurrency = Math.max(
+                1,
+                Math.min(Number(document.getElementById('batch-concurrency').value) || 2, items.length)
+            );
+            const singleBtn = document.getElementById('generate-btn');
+            const batchBtn = document.getElementById('batch-generate-btn');
+            let nextIndex = 0;
+            let done = 0;
+            let success = 0;
+            let failed = 0;
+
+            singleBtn.disabled = true;
+            batchBtn.disabled = true;
+            batchBtn.textContent = '批量生成中...';
+            renderBatchShell(items);
+            updateBatchSummary(done, items.length, success, failed);
+            startWalkingProgress('批量生成中', false);
+            setWalkingProgress(0, '批量生成中');
+
+            async function worker() {
+                while (nextIndex < items.length) {
+                    const index = nextIndex;
+                    nextIndex += 1;
+                    const result = await runBatchTask(index, items[index]);
+                    done += 1;
+                    if (result.status === 'success') {
+                        success += 1;
+                    } else {
+                        failed += 1;
+                    }
+                    updateBatchSummary(done, items.length, success, failed);
+                    setWalkingProgress((done / items.length) * 100, '批量生成中');
+                }
+            }
+
+            try {
+                await Promise.all(Array.from({ length: concurrency }, worker));
+                stopWalkingProgress('完成', 100, failed ? 'error' : 'done');
+            } finally {
+                singleBtn.disabled = false;
+                batchBtn.disabled = false;
+                batchBtn.textContent = '批量生成';
+            }
+        }
+
+        function startWalkingProgress(label, autoAdvance) {
+            clearWalkingTimer();
+            const progress = document.getElementById('walk-progress');
+            const status = document.getElementById('walk-status');
+            if (!progress || !status) {
+                return;
+            }
+
+            walkProgress = 0;
+            progress.style.setProperty('--walk-progress', `${walkProgress}%`);
+            progress.className = 'walk-progress show walking';
+            status.textContent = label;
+
+            if (autoAdvance) {
+                walkTimer = window.setInterval(() => {
+                    const next = Math.min(88, walkProgress + Math.max(1.2, (88 - walkProgress) * 0.12));
+                    setWalkingProgress(next, label);
+                }, 420);
+            }
+        }
+
+        function setWalkingProgress(percent, label) {
+            const progress = document.getElementById('walk-progress');
+            const status = document.getElementById('walk-status');
+            if (!progress || !status) {
+                return;
+            }
+
+            walkProgress = Math.max(0, Math.min(100, Number(percent) || 0));
+            progress.style.setProperty('--walk-progress', `${walkProgress.toFixed(2)}%`);
+            if (label) {
+                status.textContent = `${label} ${Math.round(walkProgress)}%`;
+            }
+        }
+
+        function stopWalkingProgress(label, percent = 100, state = 'done') {
+            clearWalkingTimer();
+            setWalkingProgress(percent, label);
+            const progress = document.getElementById('walk-progress');
+            const status = document.getElementById('walk-status');
+            if (!progress || !status) {
+                return;
+            }
+
+            progress.className = `walk-progress show ${state}`;
+            status.textContent = label;
+        }
+
+        function clearWalkingTimer() {
+            if (walkTimer) {
+                window.clearInterval(walkTimer);
+                walkTimer = null;
+            }
+        }
+
+        function showResult(type, content) {
+            const result = document.getElementById('result');
+            result.className = `result ${type} show`;
+            result.innerHTML = content;
+        }
+
+        function openImageViewer(src) {
+            const viewer = document.getElementById('image-viewer');
+            const image = document.getElementById('viewer-image');
+            const status = document.getElementById('viewer-status');
+            if (!viewer || !image || !src) {
+                return;
+            }
+
+            currentViewerSrc = new URL(src, window.location.href).href;
+            image.src = `${currentViewerSrc}${currentViewerSrc.includes('?') ? '&' : '?'}t=${Date.now()}`;
+            viewer.classList.add('show');
+            if (status) {
+                status.textContent = '';
+            }
+        }
+
+        function closeImageViewer(event) {
+            if (event && event.target !== event.currentTarget) {
+                return;
+            }
+
+            const viewer = document.getElementById('image-viewer');
+            const image = document.getElementById('viewer-image');
+            if (viewer) {
+                viewer.classList.remove('show');
+            }
+            if (image) {
+                image.src = '';
+            }
+            currentViewerSrc = '';
+        }
+
+        async function copyViewerImage() {
+            if (!currentViewerSrc) {
+                return;
+            }
+
+            try {
+                if (!navigator.clipboard) {
+                    throw new Error('clipboard unavailable');
+                }
+
+                if (window.ClipboardItem && navigator.clipboard.write) {
+                    const response = await fetch(currentViewerSrc, { cache: 'no-store' });
+                    if (!response.ok) {
+                        throw new Error('image fetch failed');
+                    }
+                    const blob = await response.blob();
+                    const imageBlob = blob.type === 'image/png'
+                        ? blob
+                        : blob.slice(0, blob.size, 'image/png');
+                    await navigator.clipboard.write([
+                        new ClipboardItem({ 'image/png': imageBlob })
+                    ]);
+                    setViewerStatus('已复制图片');
+                    return;
+                }
+
+                await navigator.clipboard.writeText(currentViewerSrc);
+                setViewerStatus('已复制链接');
+            } catch (error) {
+                try {
+                    await navigator.clipboard.writeText(currentViewerSrc);
+                    setViewerStatus('已复制链接');
+                } catch {
+                    setViewerStatus('复制失败');
+                }
+            }
+        }
+
+        function setViewerStatus(message) {
+            const status = document.getElementById('viewer-status');
+            if (status) {
+                status.textContent = message;
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') {
+                closeImageViewer();
+            }
+        });
+
+        loadInitialData();
+    </script>
+</body>
+</html>

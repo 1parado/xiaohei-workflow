@@ -1,0 +1,47 @@
+# Local secrets and machine-specific config
+/config.json
+/config.*.json
+!/config.template.json
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+
+# Generated images and browser screenshots
+output/
+
+# Runtime logs
+*.log
+
+# Python cache and local environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+ENV/
+
+# Test/type-check/tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node/browser automation dependencies and caches
+node_modules/
+playwright-report/
+test-results/
+
+# Temporary files
+*.tmp
+*.temp
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
