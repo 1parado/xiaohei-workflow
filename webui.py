@@ -345,6 +345,85 @@ def save_ip():
         return jsonify({'success': False, 'error': str(e)}), 500
 
 
+@app.route('/api/ips/<key>', methods=['PUT'])
+def update_ip(key):
+    """更新 IP 形象。"""
+    try:
+        if not key or key == 'custom':
+            return jsonify({'success': False, 'error': '无效的 IP key'}), 400
+        if key == 'xiaohei':
+            return jsonify({'success': False, 'error': '内置小黑不能被修改'}), 400
+
+        data = request.json or {}
+        name = str(data.get('name') or data.get('custom_ip_name') or '').strip()
+        prompt = str(data.get('prompt') or data.get('custom_ip_prompt') or '').strip()
+        avoid = normalize_avoid_list(data.get('avoid') or data.get('custom_ip_avoid'))
+
+        if not name:
+            return jsonify({'success': False, 'error': '请填写 IP 名称'}), 400
+        if not prompt:
+            return jsonify({'success': False, 'error': '请填写 IP 形象描述'}), 400
+
+        config = load_config()
+        preset_path, preset = load_preset_data(config)
+        ip_characters = preset.setdefault('ip_characters', {})
+
+        existing = ip_characters.get(key, {})
+        if not existing:
+            return jsonify({'success': False, 'error': 'IP 形象不存在'}), 404
+        if not existing.get('custom'):
+            return jsonify({'success': False, 'error': '内置 IP 不能被修改'}), 400
+
+        ip_characters[key] = {
+            'name': name,
+            'role': str(data.get('role') or existing.get('role') or f'Web UI 保存的自定义 IP：{name}').strip(),
+            'prompt': prompt,
+            'avoid': avoid,
+            'custom': True
+        }
+        save_preset_data(preset_path, preset)
+
+        return jsonify({
+            'success': True,
+            'key': key,
+            'ip_character': ip_characters[key]
+        })
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
+@app.route('/api/ips/<key>', methods=['DELETE'])
+def delete_ip(key):
+    """删除自定义 IP 形象。"""
+    try:
+        if not key or key == 'custom':
+            return jsonify({'success': False, 'error': '无效的 IP key'}), 400
+        if key == 'xiaohei':
+            return jsonify({'success': False, 'error': '内置小黑不能被删除'}), 400
+
+        config = load_config()
+        preset_path, preset = load_preset_data(config)
+        ip_characters = preset.setdefault('ip_characters', {})
+
+        existing = ip_characters.get(key, {})
+        if not existing:
+            return jsonify({'success': False, 'error': 'IP 形象不存在'}), 404
+        if not existing.get('custom'):
+            return jsonify({'success': False, 'error': '内置 IP 不能被删除'}), 400
+
+        deleted_name = existing.get('name', key)
+        del ip_characters[key]
+        save_preset_data(preset_path, preset)
+
+        return jsonify({
+            'success': True,
+            'key': key,
+            'name': deleted_name
+        })
+    except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+
+
 @app.route('/api/prompt/preview', methods=['POST'])
 def prompt_preview():
     """预览最终提示词"""

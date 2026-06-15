@@ -993,7 +993,10 @@
                             <textarea id="custom-ip-avoid" placeholder="例如：不要儿童卡通感；不要复杂服装；不要过度可爱"></textarea>
                         </div>
 
-                        <button class="btn btn-secondary" id="save-ip-btn" onclick="saveCustomIp()">保存 IP 形象</button>
+                        <div class="action-row">
+                            <button class="btn btn-secondary" id="save-ip-btn" onclick="saveCustomIp()">保存 IP 形象</button>
+                            <button class="btn btn-secondary" id="delete-ip-btn" onclick="deleteCustomIp()" style="display: none;">删除 IP 形象</button>
+                        </div>
                     </div>
 
                     <div class="form-group">
@@ -1219,12 +1222,23 @@
 
         function updateCustomIpFields() {
             const customFields = document.getElementById('custom-ip-fields');
+            const saveBtn = document.getElementById('save-ip-btn');
+            const deleteBtn = document.getElementById('delete-ip-btn');
             const key = document.getElementById('ip').value;
             const profile = selectedIpProfile();
             const isCustom = key === CUSTOM_IP_VALUE || Boolean(profile && profile.custom);
             customFields.classList.toggle('show', isCustom);
 
-            if (!isCustom || customFields.dataset.loadedKey === key) {
+            if (!isCustom) {
+                return;
+            }
+
+            // 判断是新建还是编辑
+            const isEdit = key !== CUSTOM_IP_VALUE && profile && profile.custom;
+            saveBtn.textContent = isEdit ? '更新 IP 形象' : '保存 IP 形象';
+            deleteBtn.style.display = isEdit ? '' : 'none';
+
+            if (customFields.dataset.loadedKey === key) {
                 return;
             }
 
@@ -1248,8 +1262,10 @@
                 return;
             }
 
+            const currentKey = ipSelect.value;
+            const isEdit = currentKey !== CUSTOM_IP_VALUE && profile && profile.custom;
             const payload = {
-                key: profile?.custom ? ipSelect.value : CUSTOM_IP_VALUE,
+                key: isEdit ? currentKey : CUSTOM_IP_VALUE,
                 name,
                 prompt,
                 avoid
@@ -1257,11 +1273,13 @@
 
             const btn = document.getElementById('save-ip-btn');
             btn.disabled = true;
-            btn.textContent = '保存中...';
+            btn.textContent = isEdit ? '更新中...' : '保存中...';
 
             try {
-                const response = await fetch('/api/ips', {
-                    method: 'POST',
+                const url = isEdit ? `/api/ips/${currentKey}` : '/api/ips';
+                const method = isEdit ? 'PUT' : 'POST';
+                const response = await fetch(url, {
+                    method,
                     headers: {
                         'Content-Type': 'application/json'
                     },
@@ -1270,7 +1288,7 @@
                 const data = await response.json();
 
                 if (!data.success) {
-                    showResult('error', `保存失败：${escapeHtml(data.error)}`);
+                    showResult('error', `${isEdit ? '更新' : '保存'}失败：${escapeHtml(data.error)}`);
                     return;
                 }
 
@@ -1279,12 +1297,55 @@
                 document.getElementById('ip-search').value = '';
                 document.getElementById('custom-ip-fields').dataset.loadedKey = '';
                 renderIpOptions();
-                showResult('success', `已保存 IP 形象：${escapeHtml(data.ip_character.name)}`);
+                showResult('success', `已${isEdit ? '更新' : '保存'} IP 形象：${escapeHtml(data.ip_character.name)}`);
             } catch (error) {
-                showResult('error', `保存失败：${escapeHtml(error.message)}`);
+                showResult('error', `${isEdit ? '更新' : '保存'}失败：${escapeHtml(error.message)}`);
             } finally {
                 btn.disabled = false;
-                btn.textContent = '保存 IP 形象';
+                btn.textContent = isEdit ? '更新 IP 形象' : '保存 IP 形象';
+            }
+        }
+
+        async function deleteCustomIp() {
+            const ipSelect = document.getElementById('ip');
+            const currentKey = ipSelect.value;
+            const profile = selectedIpProfile();
+
+            if (!profile || !profile.custom) {
+                showResult('error', '只能删除自定义 IP 形象');
+                return;
+            }
+
+            if (!confirm(`确定要删除 IP 形象"${profile.name}"吗？此操作不可撤销。`)) {
+                return;
+            }
+
+            const btn = document.getElementById('delete-ip-btn');
+            btn.disabled = true;
+            btn.textContent = '删除中...';
+
+            try {
+                const response = await fetch(`/api/ips/${currentKey}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+
+                if (!data.success) {
+                    showResult('error', `删除失败：${escapeHtml(data.error)}`);
+                    return;
+                }
+
+                delete workflowPresets.ip_characters[currentKey];
+                selectedIp = workflowPresets.default_ip || 'xiaohei';
+                document.getElementById('ip-search').value = '';
+                document.getElementById('custom-ip-fields').dataset.loadedKey = '';
+                renderIpOptions();
+                showResult('success', `已删除 IP 形象：${escapeHtml(data.name)}`);
+            } catch (error) {
+                showResult('error', `删除失败：${escapeHtml(error.message)}`);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '删除 IP 形象';
             }
         }
 
