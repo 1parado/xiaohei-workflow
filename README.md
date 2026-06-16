@@ -405,3 +405,6 @@ MIT License
 
 - GitHub: [1parado](https://github.com/1parado)
 - 仓库: [xiaohei-workflow](https://github.com/1parado/xiaohei-workflow)
+
+## 感谢LinuxDo，学AI上L站
+https://linux.do/
